@@ -1,6 +1,6 @@
 # get_issuer: the signed record of 41,000+ listed companies in 34 countries
 
-One page per listed company, one Model Context Protocol (MCP) call per read. get_issuer is where AI agents and search find the record of a listed company: who it is, where it is listed, what it has disclosed and whether it may be ordered, five years deep. Every fact sourced, dated and signed, with a receipt for every read. This is Know Your Product (KYP) for capital markets AI agents.
+One page per listed company, one Model Context Protocol (MCP) call per read. get_issuer is where AI agents and search find the record of a listed company: who it is, where it is listed, what it has disclosed and whether it may be ordered, five years deep. Every fact sourced, dated and signed. Cleared reads carry a receipt. This is Know Your Product (KYP) for capital markets AI agents.
 
 By Allooloo Technologies Corp. Info-sets for capital markets AI agents.
 
