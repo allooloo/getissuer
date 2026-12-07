@@ -1,0 +1,241 @@
+{
+ "cmr": "jp-cm-kg/TSE-PRIME/7203",
+ "node": "jp-cm-kg",
+ "as_of": "2026-12-04",
+ "version": 1,
+ "identity": {
+  "name": {
+   "value": "TOYOTA MOTOR CORPORATION",
+   "source_url": "https://www.jpx.co.jp/english/markets/statistics-equities/misc/tvdivq0000001vg2-att/data_e.xlsx",
+   "read_by": "JPX listed-issuers workbook (data_e.xlsx, English)",
+   "state": "sourced"
+  },
+  "name_native": {
+   "value": "トヨタ自動車株式会社",
+   "source_url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/codelist/Edinetcode.zip",
+   "read_by": "EDINET code list (Edinetcode.zip, filer master with corporate number)",
+   "state": "sourced"
+  },
+  "name_kana": {
+   "value": "トヨタジドウシャカブシキカイシャ",
+   "source_url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/codelist/Edinetcode.zip",
+   "read_by": "EDINET code list (Edinetcode.zip, filer master with corporate number)",
+   "state": "sourced"
+  },
+  "ticker": {
+   "value": "7203",
+   "source_url": "https://www.jpx.co.jp/english/markets/statistics-equities/misc/tvdivq0000001vg2-att/data_e.xlsx",
+   "read_by": "JPX listed-issuers workbook (data_e.xlsx, English)",
+   "state": "sourced"
+  },
+  "exchange": {
+   "value": "Prime Market",
+   "source_url": "https://www.jpx.co.jp/english/markets/statistics-equities/misc/tvdivq0000001vg2-att/data_e.xlsx",
+   "read_by": "JPX listed-issuers workbook (data_e.xlsx, English)",
+   "state": "sourced"
+  },
+  "market_section": {
+   "value": "Prime Market (Domestic)",
+   "source_url": "https://www.jpx.co.jp/english/markets/statistics-equities/misc/tvdivq0000001vg2-att/data_e.xlsx",
+   "read_by": "JPX listed-issuers workbook (data_e.xlsx, English)",
+   "state": "sourced"
+  },
+  "index_size": {
+   "value": "TOPIX Core30",
+   "source_url": "https://www.jpx.co.jp/english/markets/statistics-equities/misc/tvdivq0000001vg2-att/data_e.xlsx",
+   "read_by": "JPX listed-issuers workbook (data_e.xlsx, English)",
+   "state": "sourced"
+  },
+  "security_type": {
+   "value": "Corporate",
+   "source_url": "https://www.jpx.co.jp/english/markets/statistics-equities/misc/tvdivq0000001vg2-att/data_e.xlsx",
+   "read_by": "JPX listed-issuers workbook (data_e.xlsx, English)",
+   "state": "sourced"
+  },
+  "isin": {
+   "value": "JP3633400001",
+   "source_url": "https://mapping.gleif.org/api/v2/isin-lei/latest (isin-lei-latest.zip, ISINs mapped to the LEI)",
+   "read_by": "GLEIF ISIN list for the LEI (lei-records/<lei>/isins) (the one equity-pattern ISIN JP3…00x)",
+   "state": "sourced"
+  },
+  "lei": {
+   "value": "5493006W3QUS5LMH6R84",
+   "source_url": "https://mapping.gleif.org/api/v2/isin-lei/latest/download (ISIN JP3633400001)",
+   "read_by": "GLEIF ISIN-to-LEI mapping file (daily), LEI by exact ISIN",
+   "read_at": "2026-12-06T06:06:11Z",
+   "state": "sourced"
+  },
+  "lei_registration_status": {
+   "value": "ISSUED",
+   "source_url": "https://api.gleif.org/api/v1/lei-records/5493006W3QUS5LMH6R84",
+   "read_by": "GLEIF registeredAs = EDINET corporate number (RA000412; GLEIF golden copy 2026-09-12)",
+   "state": "sourced"
+  },
+  "jurisdiction": {
+   "value": "Japan (EDINET domestic filer)",
+   "source_url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/codelist/Edinetcode.zip",
+   "read_by": "EDINET code list (Edinetcode.zip, filer master with corporate number) (提出者種別)",
+   "state": "sourced"
+  },
+  "sector": {
+   "value": "3700 Transportation Equipment",
+   "source_url": "https://www.jpx.co.jp/english/markets/statistics-equities/misc/tvdivq0000001vg2-att/data_e.xlsx",
+   "read_by": "JPX listed-issuers workbook (data_e.xlsx, English) (33-sector classification)",
+   "state": "sourced"
+  },
+  "auditor": {
+   "value": "PwC Japan有限責任監査法人",
+   "source_url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Y8NY",
+   "read_by": "EDINET XBRL-to-CSV facts (API v2 type=5, 有価証券報告書 docTypeCode 120) — element jpcrp_cor:AuditFirm1Consolidated",
+   "state": "sourced"
+  },
+  "annual_report": {
+   "value": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Y8NY",
+   "source_url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Y8NY",
+   "read_by": "EDINET API v2 documents list (有価証券報告書, docTypeCode 120, filed 2026-06-10)",
+   "state": "sourced"
+  },
+  "accounts_period_end": {
+   "value": "2026-03-31",
+   "source_url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Y8NY",
+   "read_by": "EDINET XBRL-to-CSV facts (API v2 type=5, 有価証券報告書 docTypeCode 120) — element jpcrp_cor:AuditFirm1Consolidated",
+   "state": "sourced"
+  },
+  "going_concern": {
+   "value": "unclear",
+   "source_url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Y8NY",
+   "read_by": "EDINET XBRL-to-CSV facts (API v2 type=5, 有価証券報告書 docTypeCode 120) — element jpcrp_cor:AuditFirm1Consolidated",
+   "state": "sourced"
+  },
+  "registrar": {
+   "value": "三菱ＵＦＪ信託銀行㈱",
+   "source_url": "https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100Y8NY",
+   "read_by": "read by Gemini (ja) — EDINET 有価証券報告書 text windows",
+   "state": "filled"
+  },
+  "newswire": {
+   "value": null,
+   "source_url": null,
+   "read_by": null,
+   "state": null,
+   "reason": "not searched at Width 0 (Fill pass)"
+  },
+  "hq_city": {
+   "value": "愛知県 豊田市",
+   "source_url": "https://api.gleif.org/api/v1/lei-records/5493006W3QUS5LMH6R84",
+   "read_by": "GLEIF LEI record (LEI per the LEI column) (headquarters address, as GLEIF transliterates it)",
+   "state": "sourced"
+  },
+  "status": {
+   "value": "Listed (JPX list, effective 20260831)",
+   "source_url": "https://www.jpx.co.jp/english/markets/statistics-equities/misc/tvdivq0000001vg2-att/data_e.xlsx",
+   "read_by": "JPX listed-issuers workbook (data_e.xlsx, English)",
+   "state": "sourced"
+  },
+  "corporate_number": {
+   "value": "1180301018771",
+   "source_url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/codelist/Edinetcode.zip",
+   "read_by": "EDINET code list (Edinetcode.zip, filer master with corporate number)",
+   "state": "sourced"
+  },
+  "edinet_code": {
+   "value": "E02144",
+   "source_url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/codelist/Edinetcode.zip",
+   "read_by": "EDINET code list (Edinetcode.zip, filer master with corporate number)",
+   "state": "sourced"
+  },
+  "filer_type": {
+   "value": "内国法人・組合",
+   "source_url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/codelist/Edinetcode.zip",
+   "read_by": "EDINET code list (Edinetcode.zip, filer master with corporate number)",
+   "state": "sourced"
+  },
+  "capital_jpy_m": {
+   "value": "635401",
+   "source_url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/codelist/Edinetcode.zip",
+   "read_by": "EDINET code list (Edinetcode.zip, filer master with corporate number)",
+   "state": "sourced"
+  },
+  "fiscal_year_end": {
+   "value": "3月31日",
+   "source_url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/codelist/Edinetcode.zip",
+   "read_by": "EDINET code list (Edinetcode.zip, filer master with corporate number)",
+   "state": "sourced"
+  },
+  "registered_office": {
+   "value": "豊田市トヨタ町１番地",
+   "source_url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/codelist/Edinetcode.zip",
+   "read_by": "EDINET code list (Edinetcode.zip, filer master with corporate number) (所在地, as published)",
+   "state": "sourced"
+  },
+  "sector_17": {
+   "value": "6 AUTOMOBILES & TRANSPORTATION EQUIPMENT",
+   "source_url": "https://www.jpx.co.jp/english/markets/statistics-equities/misc/tvdivq0000001vg2-att/data_e.xlsx",
+   "read_by": "JPX listed-issuers workbook (data_e.xlsx, English) (33-sector classification)",
+   "state": "sourced"
+  },
+  "industry_native": {
+   "value": "輸送用機器",
+   "source_url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/codelist/Edinetcode.zip",
+   "read_by": "EDINET code list (Edinetcode.zip, filer master with corporate number)",
+   "state": "sourced"
+  }
+ },
+ "aliases": [
+  {
+   "value": "トヨタ自動車株式会社",
+   "source_url": "https://api.gleif.org/api/v1/lei-records/5493006W3QUS5LMH6R84",
+   "read_by": "GLEIF LEI record (legal name)"
+  }
+ ],
+ "events_url": "https://mcp.jp-cm-kg.ai/events/TSE-PRIME/7203",
+ "event_count": 139,
+ "gaps": [
+  {
+   "field": "Auditor",
+   "reason": "Width 0 records no auditor"
+  },
+  {
+   "field": "Annual report",
+   "reason": "the Fill pass fetches the latest 有価証券報告書 document id through the EDINET API (AGENT KEYS\\edinet.txt)"
+  },
+  {
+   "field": "Share registrar",
+   "reason": "not searched at Width 0 (Fill pass: Perplexity Search + Tavily extraction only"
+  },
+  {
+   "field": "Newswire of habit",
+   "reason": "not searched at Width 0 (Fill pass)"
+  }
+ ],
+ "halt": {
+  "value": false,
+  "source_url": "https://www.jpx.co.jp/markets/equities/suspended/index.html",
+  "read_by": "JPX 売買停止情報 (TSE equities trading halts, current table)",
+  "read_at": "2026-12-06T06:06:03+00:00",
+  "state": "sourced"
+ },
+ "served_by": {
+  "node": "jp-cm-kg",
+  "regional_door": "https://mcp.jp-cm-kg.ai/mcp",
+  "agent_card": "https://agent.jp-cm-kg.ai/.well-known/agent-card.json"
+ },
+ "schema": "ECO-10060 v1.2 §7.1 · record schema v0.2 (unratified)",
+ "instrument_class": {
+  "value": "Equities — Common/ordinary shares",
+  "from": "ISO 10962 CFI ESVUFR — ESMA FIRDS (registers.esma.europa.eu) entry for JP3633400001 (MIC JBUL)",
+  "cfi": "ESVUFR",
+  "source_url": "https://registers.esma.europa.eu/solr/esma_registers_firds/select?q=isin%3AJP3633400001&wt=json",
+  "source_date": "2026-10-27",
+  "state": "sourced",
+  "basis": "register"
+ },
+ "signature": {
+  "alg": "EdDSA",
+  "kid": "allooloo-cmr-2026-10",
+  "protected": "eyJhbGciOiJFZERTQSIsImtpZCI6ImFsbG9vbG9vLWNtci0yMDI2LTEwIn0",
+  "signature": "lT9vs9euK61W2GSvCbkkwqRD1r2wlTQjWquMhSSrxIe05HP1-rVuXLhTOGdA09sXiSXO0gUbpHJ20UlIE8U_Ag",
+  "jwks": "https://allooloo.ai/.well-known/jwks.json",
+  "over": "base64url(protected) + '.' + base64url(canonical JSON of the record without signature: keys sorted, compact)"
+ }
+}

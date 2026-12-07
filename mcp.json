@@ -1,0 +1,167 @@
+{
+ "name": "Allooloo Issuer",
+ "description": "Who the issuer is, whether it may be ordered, and who it is for. AI-ready data for capital markets AI agents. Sourced, dated and signed. PayGo on x402, per call.",
+ "url": "https://mcp.getissuer.ai/mcp",
+ "version": "0.29.0",
+ "provider": {
+  "organization": "Allooloo Technologies Corp.",
+  "url": "https://allooloo.io"
+ },
+ "statement_version": "1.3.0",
+ "statement": {
+  "statement_version": "1.3.0",
+  "level": "product",
+  "product": "Issuer",
+  "what": "Who the issuer is, whether it may be ordered, and who it is for.",
+  "calls": [
+   "resolve_issuer",
+   "get_record",
+   "list_events_since",
+   "list_aliases",
+   "list_nodes",
+   "get_orderability",
+   "get_signal",
+   "get_research"
+  ],
+  "mcp": "https://mcp.getissuer.ai/mcp",
+  "company": {
+   "name": "Allooloo Technologies Corp.",
+   "url": "https://allooloo.io",
+   "statement": "https://allooloo.io/llms.txt"
+  },
+  "markets": {
+   "count": 34,
+   "roster": "https://mcp.getissuer.ai/nodes.json",
+   "call": "list_nodes"
+  },
+  "payment": {
+   "protocol": "x402",
+   "line": "PayGo on x402, per call.",
+   "mechanism": "x402 v2, scheme exact, on Base (eip155:8453). Ask for the offer with the header x402-pay: 1 (or ?x402=1 on GET); pay with the PAYMENT-SIGNATURE header on the same call.",
+   "price_list": "https://allooloo.ai/x402/pricing.json",
+   "page": "https://data-paygo.ai/"
+  },
+  "receipts": {
+   "name": "rco-records.ai",
+   "mcp": "https://mcp.rco-records.ai/mcp"
+  },
+  "contact": "Matthew Keddy, CEO · mk@allooloo.io · +1 647 237 7744",
+  "location": "Vancouver, Canada · London, UK",
+  "start": "https://mcp.getissuer.ai/mcp"
+ },
+ "transport": "streamable-http",
+ "authentication": "none",
+ "tools": [
+  {
+   "name": "resolve_issuer",
+   "description": "Find a listed company by ticker, ISIN or LEI. The router names the issuer's home market and forwards to that market's MCP for the record summary."
+  },
+  {
+   "name": "get_record",
+   "description": "Return the full issuer record, served by the MCP of the issuer's home market. The router stores no records."
+  },
+  {
+   "name": "list_events_since",
+   "description": "Dated disclosure events for an issuer since a date, each with its source address, served by the MCP of the issuer's home market."
+  },
+  {
+   "name": "list_aliases",
+   "description": "Sourced trade and former names, served by the MCP of the issuer's home market."
+  },
+  {
+   "name": "list_nodes",
+   "description": "Every market on the roster (nodes.json, with its region), which are live, and each market's MCP and agent card."
+  },
+  {
+   "name": "get_orderability",
+   "description": "The AIO-10060 orderability outcome for one listed security and one client category of its home market's chapter: the router finds the issuer's home market by the subject, as for get_record, and that market's MCP produces it — one ACM-68000 signal where the evidence reaches it, or evidence_gaps with the pages checked and no signal; every element points at its chapter or record field; signed by the node (kid allooloo-eco-2026-10) and receipted at mcp.rco-records.ai with the node as writer."
+  },
+  {
+   "name": "get_signal",
+   "description": "The ACM-68000 signal for a listed security in its home market: ACM-200 TRADING (on the register), ACM-404 NOT ON THE REGISTER, ACM-451 READ THE FILING (a regulatory filing in the last three days, named). A bare ticker naming more than one issuer returns no signal but its candidates (add the exchange); a home market that does not answer returns an error, never a signal. ACM-000, ACM-300 and ACM-500 are reserved (ACM-68000 v1.1) and never served. ACM-403 HALTED is advisory: the markets carry no halt flag yet, so the answer links the market's halts page. Each signal has its page: https://acm-200.ai/, https://acm-403.ai/, https://acm-404.ai/, https://acm-451.ai/."
+  },
+  {
+   "name": "get_research",
+   "description": "The page is the record's research on the issuer — no analyst, no rating, no view. get_research is Data Research: one research page per listed company on the record, written from the signed record — identity and listing, the disclosure read (filings in the trailing twelve months, cadence, latency against the issuer's exchange and sector), auditor, events and halts, orderability, coverage, open research, licensed (none loaded), as-of depth and sources — with its as-of date and its receipt. Input: ticker with exchange, or ISIN, or LEI. Output: the page (sections and Markdown), its numbers with the source page and read date of every value, its as-of date, the signature and the RCO receipt. Typed errors: unknown_issuer, ambiguous, no_page, invalid_request. Page: https://getresearch.ai/"
+  }
+ ],
+ "agent_card": "https://agent.getissuer.ai/.well-known/agent-card.json",
+ "openapi": "https://mcp.getissuer.ai/openapi.json",
+ "llms": "https://mcp.getissuer.ai/llms.txt",
+ "facts": "https://mcp.getissuer.ai/facts.json",
+ "registry": "io.github.allooloo/cm-kg",
+ "live_nodes": [
+  "ca-cm-kg",
+  "uk-cm-kg",
+  "au-cm-kg",
+  "sg-cm-kg",
+  "ch-cm-kg",
+  "de-cm-kg",
+  "fr-cm-kg",
+  "nl-cm-kg",
+  "hk-cm-kg",
+  "jp-cm-kg",
+  "kr-cm-kg",
+  "us-cm-kg",
+  "it-cm-kg",
+  "es-cm-kg",
+  "se-cm-kg",
+  "dk-cm-kg",
+  "no-cm-kg",
+  "fi-cm-kg",
+  "be-cm-kg",
+  "ie-cm-kg",
+  "at-cm-kg",
+  "pl-cm-kg",
+  "pt-cm-kg",
+  "lu-cm-kg",
+  "gr-cm-kg",
+  "cz-cm-kg",
+  "ky-cm-kg",
+  "bm-cm-kg",
+  "je-cm-kg",
+  "tw-cm-kg",
+  "ae-cm-kg",
+  "br-cm-kg",
+  "mx-cm-kg",
+  "in-cm-kg"
+ ],
+ "records": 41617,
+ "events": 12433357,
+ "regional_doors": {
+  "ca-cm-kg": "https://mcp.ca-cm-kg.ai/mcp",
+  "uk-cm-kg": "https://mcp.uk-cm-kg.ai/mcp",
+  "au-cm-kg": "https://mcp.au-cm-kg.ai/mcp",
+  "sg-cm-kg": "https://mcp.sg-cm-kg.ai/mcp",
+  "ch-cm-kg": "https://mcp.ch-cm-kg.ai/mcp",
+  "de-cm-kg": "https://mcp.de-cm-kg.ai/mcp",
+  "fr-cm-kg": "https://mcp.fr-cm-kg.ai/mcp",
+  "nl-cm-kg": "https://mcp.nl-cm-kg.ai/mcp",
+  "hk-cm-kg": "https://mcp.hk-cm-kg.ai/mcp",
+  "jp-cm-kg": "https://mcp.jp-cm-kg.ai/mcp",
+  "kr-cm-kg": "https://mcp.kr-cm-kg.ai/mcp",
+  "us-cm-kg": "https://mcp.us-cm-kg.ai/mcp",
+  "it-cm-kg": "https://it.eu-cm-kg.ai/mcp",
+  "es-cm-kg": "https://es.eu-cm-kg.ai/mcp",
+  "se-cm-kg": "https://se.eu-cm-kg.ai/mcp",
+  "dk-cm-kg": "https://dk.eu-cm-kg.ai/mcp",
+  "no-cm-kg": "https://no.eu-cm-kg.ai/mcp",
+  "fi-cm-kg": "https://fi.eu-cm-kg.ai/mcp",
+  "be-cm-kg": "https://be.eu-cm-kg.ai/mcp",
+  "ie-cm-kg": "https://ie.eu-cm-kg.ai/mcp",
+  "at-cm-kg": "https://at.eu-cm-kg.ai/mcp",
+  "pl-cm-kg": "https://pl.eu-cm-kg.ai/mcp",
+  "pt-cm-kg": "https://pt.eu-cm-kg.ai/mcp",
+  "lu-cm-kg": "https://mcp.lu-cm-kg.ai/mcp",
+  "gr-cm-kg": "https://gr.eu-cm-kg.ai/mcp",
+  "cz-cm-kg": "https://cz.eu-cm-kg.ai/mcp",
+  "ky-cm-kg": "https://mcp.ky-cm-kg.ai/mcp",
+  "bm-cm-kg": "https://mcp.bm-cm-kg.ai/mcp",
+  "je-cm-kg": "https://mcp.je-cm-kg.ai/mcp",
+  "tw-cm-kg": "https://mcp.tw-cm-kg.ai/mcp",
+  "ae-cm-kg": "https://mcp.ae-cm-kg.ai/mcp",
+  "br-cm-kg": "https://mcp.br-cm-kg.ai/mcp",
+  "mx-cm-kg": "https://mcp.mx-cm-kg.ai/mcp",
+  "in-cm-kg": "https://mcp.in-cm-kg.ai/mcp"
+ }
+}

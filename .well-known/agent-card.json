@@ -1,0 +1,628 @@
+{
+ "name": "Allooloo Issuer",
+ "description": "Who the issuer is, whether it may be ordered, and who it is for. AI-ready data for capital markets AI agents. Sourced, dated and signed. PayGo on x402, per call.",
+ "url": "https://mcp.getissuer.ai/mcp",
+ "version": "0.29.0",
+ "protocolVersion": "0.3.0",
+ "provider": {
+  "organization": "Allooloo Technologies Corp.",
+  "url": "https://allooloo.io"
+ },
+ "statement_version": "1.3.0",
+ "statement": {
+  "statement_version": "1.3.0",
+  "level": "product",
+  "product": "Issuer",
+  "what": "Who the issuer is, whether it may be ordered, and who it is for.",
+  "calls": [
+   "resolve_issuer",
+   "get_record",
+   "list_events_since",
+   "list_aliases",
+   "list_nodes",
+   "get_orderability",
+   "get_signal",
+   "get_research"
+  ],
+  "mcp": "https://mcp.getissuer.ai/mcp",
+  "company": {
+   "name": "Allooloo Technologies Corp.",
+   "url": "https://allooloo.io",
+   "statement": "https://allooloo.io/llms.txt"
+  },
+  "markets": {
+   "count": 34,
+   "roster": "https://mcp.getissuer.ai/nodes.json",
+   "call": "list_nodes"
+  },
+  "payment": {
+   "protocol": "x402",
+   "line": "PayGo on x402, per call.",
+   "mechanism": "x402 v2, scheme exact, on Base (eip155:8453). Ask for the offer with the header x402-pay: 1 (or ?x402=1 on GET); pay with the PAYMENT-SIGNATURE header on the same call.",
+   "price_list": "https://allooloo.ai/x402/pricing.json",
+   "page": "https://data-paygo.ai/"
+  },
+  "receipts": {
+   "name": "rco-records.ai",
+   "mcp": "https://mcp.rco-records.ai/mcp"
+  },
+  "contact": "Matthew Keddy, CEO · mk@allooloo.io · +1 647 237 7744",
+  "location": "Vancouver, Canada · London, UK",
+  "start": "https://mcp.getissuer.ai/mcp"
+ },
+ "preferredTransport": "JSONRPC",
+ "supportedInterfaces": [
+  {
+   "url": "https://mcp.getissuer.ai/mcp",
+   "transport": "JSONRPC"
+  }
+ ],
+ "additionalInterfaces": [
+  {
+   "url": "https://mcp.capitalmarketsknowledgegraph.ai/mcp",
+   "transport": "JSONRPC",
+   "description": "alias of mcp.getissuer.ai/mcp"
+  }
+ ],
+ "securitySchemes": {},
+ "security": [],
+ "defaultInputModes": [
+  "application/json",
+  "text/plain"
+ ],
+ "defaultOutputModes": [
+  "application/json"
+ ],
+ "iconUrl": "https://mcp.getissuer.ai/icon-512.png",
+ "documentationUrl": "https://mcp.getissuer.ai/llms.txt",
+ "capabilities": {
+  "streaming": false,
+  "pushNotifications": false,
+  "stateTransitionHistory": false
+ },
+ "skills": [
+  {
+   "id": "resolve_issuer",
+   "name": "Resolve issuer",
+   "description": "Find a listed company by ticker, ISIN or LEI. The router names the issuer's home market and forwards to that market's MCP for the record summary.",
+   "tags": [
+    "capital-markets",
+    "public-record",
+    "router",
+    "mcp"
+   ]
+  },
+  {
+   "id": "get_record",
+   "name": "Get the issuer record",
+   "description": "Return the full issuer record, served by the MCP of the issuer's home market. The router stores no records.",
+   "tags": [
+    "capital-markets",
+    "public-record",
+    "router",
+    "mcp"
+   ]
+  },
+  {
+   "id": "list_events_since",
+   "name": "List disclosure events since a date",
+   "description": "Dated disclosure events for an issuer since a date, each with its source address, served by the MCP of the issuer's home market.",
+   "tags": [
+    "capital-markets",
+    "public-record",
+    "router",
+    "mcp"
+   ]
+  },
+  {
+   "id": "list_aliases",
+   "name": "List sourced aliases",
+   "description": "Sourced trade and former names, served by the MCP of the issuer's home market.",
+   "tags": [
+    "capital-markets",
+    "public-record",
+    "router",
+    "mcp"
+   ]
+  },
+  {
+   "id": "list_nodes",
+   "name": "List markets",
+   "description": "Every market on the roster (nodes.json, with its region), which are live, and each market's MCP and agent card.",
+   "tags": [
+    "capital-markets",
+    "public-record",
+    "router",
+    "mcp"
+   ]
+  },
+  {
+   "id": "get_orderability",
+   "name": "Get orderability outcome (AIO-10060)",
+   "description": "The AIO-10060 orderability outcome for one listed security and one client category of its home market's chapter: the router finds the issuer's home market by the subject, as for get_record, and that market's MCP produces it — one ACM-68000 signal where the evidence reaches it, or evidence_gaps with the pages checked and no signal; every element points at its chapter or record field; signed by the node (kid allooloo-eco-2026-10) and receipted at mcp.rco-records.ai with the node as writer.",
+   "tags": [
+    "capital-markets",
+    "public-record",
+    "router",
+    "mcp"
+   ]
+  },
+  {
+   "id": "get_signal",
+   "name": "Get ACM-68000 signal",
+   "description": "The ACM-68000 signal for a listed security in its home market: ACM-200 TRADING (on the register), ACM-404 NOT ON THE REGISTER, ACM-451 READ THE FILING (a regulatory filing in the last three days, named). A bare ticker naming more than one issuer returns no signal but its candidates (add the exchange); a home market that does not answer returns an error, never a signal. ACM-000, ACM-300 and ACM-500 are reserved (ACM-68000 v1.1) and never served. ACM-403 HALTED is advisory: the markets carry no halt flag yet, so the answer links the market's halts page. Each signal has its page: https://acm-200.ai/, https://acm-403.ai/, https://acm-404.ai/, https://acm-451.ai/.",
+   "tags": [
+    "capital-markets",
+    "public-record",
+    "router",
+    "mcp"
+   ]
+  },
+  {
+   "id": "get_research",
+   "name": "Get the research page of an issuer",
+   "description": "The page is the record's research on the issuer — no analyst, no rating, no view. get_research is Data Research: one research page per listed company on the record, written from the signed record — identity and listing, the disclosure read (filings in the trailing twelve months, cadence, latency against the issuer's exchange and sector), auditor, events and halts, orderability, coverage, open research, licensed (none loaded), as-of depth and sources — with its as-of date and its receipt. Input: ticker with exchange, or ISIN, or LEI. Output: the page (sections and Markdown), its numbers with the source page and read date of every value, its as-of date, the signature and the RCO receipt. Typed errors: unknown_issuer, ambiguous, no_page, invalid_request. Page: https://getresearch.ai/",
+   "tags": [
+    "capital-markets",
+    "public-record",
+    "router",
+    "mcp"
+   ]
+  }
+ ],
+ "x-cmkg": {
+  "role": "apex router",
+  "transport": "MCP Streamable HTTP (JSON-RPC 2.0, stateless, no auth)",
+  "registry": "io.github.allooloo/cm-kg",
+  "contact": "https://allooloo.io/about#contact",
+  "roster": {
+   "nodes": 34,
+   "live": 34,
+   "source": "https://mcp.getissuer.ai/nodes.json (the roster of record; list_nodes)"
+  },
+  "node_agents": [
+   {
+    "node": "ca-cm-kg",
+    "country": "Canada",
+    "live": true,
+    "regional_door": "https://mcp.ca-cm-kg.ai/mcp",
+    "agent_card": "https://agent.ca-cm-kg.ai/.well-known/agent-card.json",
+    "example": {
+     "ticker": "TSX:SHOP",
+     "isin": "CA82509L1076",
+     "name": "Shopify Inc.",
+     "record_url": "https://mcp.ca-cm-kg.ai/record/TSX/SHOP"
+    }
+   },
+   {
+    "node": "uk-cm-kg",
+    "country": "United Kingdom",
+    "live": true,
+    "regional_door": "https://mcp.uk-cm-kg.ai/mcp",
+    "agent_card": "https://agent.uk-cm-kg.ai/.well-known/agent-card.json",
+    "example": {
+     "ticker": "SHEL.L",
+     "isin": "GB00BP6MXD84",
+     "name": "SHELL PLC",
+     "record_url": "https://mcp.uk-cm-kg.ai/record/LSE/SHEL"
+    }
+   },
+   {
+    "node": "au-cm-kg",
+    "country": "Australia",
+    "live": true,
+    "regional_door": "https://mcp.au-cm-kg.ai/mcp",
+    "agent_card": "https://agent.au-cm-kg.ai/.well-known/agent-card.json",
+    "example": {
+     "ticker": "BHP.AX",
+     "isin": "AU000000BHP4",
+     "name": "BHP GROUP LIMITED",
+     "record_url": "https://mcp.au-cm-kg.ai/record/ASX/BHP"
+    }
+   },
+   {
+    "node": "sg-cm-kg",
+    "country": "Singapore",
+    "live": true,
+    "regional_door": "https://mcp.sg-cm-kg.ai/mcp",
+    "agent_card": "https://agent.sg-cm-kg.ai/.well-known/agent-card.json",
+    "example": {
+     "ticker": "D05.SI",
+     "isin": "SG1L01001701",
+     "name": "DBS GROUP HOLDINGS LTD",
+     "record_url": "https://mcp.sg-cm-kg.ai/record/SGX/D05"
+    }
+   },
+   {
+    "node": "ch-cm-kg",
+    "country": "Switzerland",
+    "live": true,
+    "regional_door": "https://mcp.ch-cm-kg.ai/mcp",
+    "agent_card": "https://agent.ch-cm-kg.ai/.well-known/agent-card.json",
+    "example": {
+     "ticker": "NESN.SW",
+     "isin": "CH0038863350",
+     "name": "NESTLE N",
+     "record_url": "https://mcp.ch-cm-kg.ai/record/SIX/NESN"
+    }
+   },
+   {
+    "node": "de-cm-kg",
+    "country": "Germany",
+    "live": true,
+    "regional_door": "https://mcp.de-cm-kg.ai/mcp",
+    "agent_card": "https://agent.de-cm-kg.ai/.well-known/agent-card.json",
+    "example": {
+     "ticker": "SAP.DE",
+     "isin": "DE0007164600",
+     "name": "SAP SE O.N.",
+     "record_url": "https://mcp.de-cm-kg.ai/record/XETRA/SAP"
+    }
+   },
+   {
+    "node": "fr-cm-kg",
+    "country": "France",
+    "live": true,
+    "regional_door": "https://mcp.fr-cm-kg.ai/mcp",
+    "agent_card": "https://agent.fr-cm-kg.ai/.well-known/agent-card.json",
+    "example": {
+     "ticker": "FR0000120271",
+     "isin": "FR0000120271",
+     "name": "TOTALENERGIES",
+     "record_url": "https://mcp.fr-cm-kg.ai/record/XPAR/FR0000120271"
+    }
+   },
+   {
+    "node": "nl-cm-kg",
+    "country": "Netherlands",
+    "live": true,
+    "regional_door": "https://mcp.nl-cm-kg.ai/mcp",
+    "agent_card": "https://agent.nl-cm-kg.ai/.well-known/agent-card.json",
+    "example": {
+     "ticker": "NL0010273215",
+     "isin": "NL0010273215",
+     "name": "ASML HOLDING",
+     "record_url": "https://mcp.nl-cm-kg.ai/record/XAMS/NL0010273215"
+    }
+   },
+   {
+    "node": "hk-cm-kg",
+    "country": "Hong Kong",
+    "live": true,
+    "regional_door": "https://mcp.hk-cm-kg.ai/mcp",
+    "agent_card": "https://agent.hk-cm-kg.ai/.well-known/agent-card.json",
+    "example": {
+     "ticker": "0700.HK",
+     "isin": "KYG875721634",
+     "name": "TENCENT",
+     "record_url": "https://mcp.hk-cm-kg.ai/record/HKEX/00700"
+    }
+   },
+   {
+    "node": "jp-cm-kg",
+    "country": "Japan",
+    "live": true,
+    "regional_door": "https://mcp.jp-cm-kg.ai/mcp",
+    "agent_card": "https://agent.jp-cm-kg.ai/.well-known/agent-card.json",
+    "example": {
+     "ticker": "7203.T",
+     "isin": "JP3633400001",
+     "name": "TOYOTA MOTOR CORPORATION",
+     "record_url": "https://mcp.jp-cm-kg.ai/record/TSE-PRIME/7203"
+    }
+   },
+   {
+    "node": "kr-cm-kg",
+    "country": "South Korea",
+    "live": true,
+    "regional_door": "https://mcp.kr-cm-kg.ai/mcp",
+    "agent_card": "https://agent.kr-cm-kg.ai/.well-known/agent-card.json",
+    "example": {
+     "ticker": "KOSPI:005930",
+     "isin": "KR7005930003",
+     "name": "SAMSUNG ELECTRONICS CO,.LTD",
+     "record_url": "https://mcp.kr-cm-kg.ai/record/KOSPI/005930"
+    }
+   },
+   {
+    "node": "us-cm-kg",
+    "country": "United States",
+    "live": true,
+    "regional_door": "https://mcp.us-cm-kg.ai/mcp",
+    "agent_card": "https://agent.us-cm-kg.ai/.well-known/agent-card.json",
+    "example": {
+     "ticker": "NASDAQ:AAPL",
+     "isin": "US0378331005",
+     "name": "Apple Inc.",
+     "record_url": "https://mcp.us-cm-kg.ai/record/NASDAQ/AAPL"
+    }
+   },
+   {
+    "node": "it-cm-kg",
+    "country": "Italy",
+    "live": true,
+    "regional_door": "https://it.eu-cm-kg.ai/mcp",
+    "agent_card": "https://it.eu-cm-kg.ai/.well-known/agent-card.json",
+    "example": {
+     "ticker": "IT0003128367",
+     "isin": "IT0003128367",
+     "name": "ENEL",
+     "record_url": "https://it.eu-cm-kg.ai/record/MTAA/IT0003128367"
+    }
+   },
+   {
+    "node": "es-cm-kg",
+    "country": "Spain",
+    "live": true,
+    "regional_door": "https://es.eu-cm-kg.ai/mcp",
+    "agent_card": "https://es.eu-cm-kg.ai/.well-known/agent-card.json",
+    "example": {
+     "ticker": "ES0144580Y14",
+     "isin": "ES0144580Y14",
+     "name": "IBERDROLA",
+     "record_url": "https://es.eu-cm-kg.ai/record/XMAD/ES0144580Y14"
+    }
+   },
+   {
+    "node": "se-cm-kg",
+    "country": "Sweden",
+    "live": true,
+    "regional_door": "https://se.eu-cm-kg.ai/mcp",
+    "agent_card": "https://se.eu-cm-kg.ai/.well-known/agent-card.json",
+    "example": {
+     "ticker": "SE0000108656",
+     "isin": "SE0000108656",
+     "name": "ERICSSON B",
+     "record_url": "https://se.eu-cm-kg.ai/record/XSTO/SE0000108656"
+    }
+   },
+   {
+    "node": "dk-cm-kg",
+    "country": "Denmark",
+    "live": true,
+    "regional_door": "https://dk.eu-cm-kg.ai/mcp",
+    "agent_card": "https://dk.eu-cm-kg.ai/.well-known/agent-card.json",
+    "example": {
+     "ticker": "DK0062498333",
+     "isin": "DK0062498333",
+     "name": "NOVO NORDISK B",
+     "record_url": "https://dk.eu-cm-kg.ai/record/XCSE/DK0062498333"
+    }
+   },
+   {
+    "node": "no-cm-kg",
+    "country": "Norway",
+    "live": true,
+    "regional_door": "https://no.eu-cm-kg.ai/mcp",
+    "agent_card": "https://no.eu-cm-kg.ai/.well-known/agent-card.json",
+    "example": {
+     "ticker": "NO0010096985",
+     "isin": "NO0010096985",
+     "name": "EQUINOR",
+     "record_url": "https://no.eu-cm-kg.ai/record/XOSL/NO0010096985"
+    }
+   },
+   {
+    "node": "fi-cm-kg",
+    "country": "Finland",
+    "live": true,
+    "regional_door": "https://fi.eu-cm-kg.ai/mcp",
+    "agent_card": "https://fi.eu-cm-kg.ai/.well-known/agent-card.json",
+    "example": {
+     "ticker": "FI0009000681",
+     "isin": "FI0009000681",
+     "name": "NOKIA",
+     "record_url": "https://fi.eu-cm-kg.ai/record/XHEL/FI0009000681"
+    }
+   },
+   {
+    "node": "be-cm-kg",
+    "country": "Belgium",
+    "live": true,
+    "regional_door": "https://be.eu-cm-kg.ai/mcp",
+    "agent_card": "https://be.eu-cm-kg.ai/.well-known/agent-card.json",
+    "example": {
+     "ticker": "BE0974293251",
+     "isin": "BE0974293251",
+     "name": "AB INBEV",
+     "record_url": "https://be.eu-cm-kg.ai/record/XBRU/BE0974293251"
+    }
+   },
+   {
+    "node": "ie-cm-kg",
+    "country": "Ireland",
+    "live": true,
+    "regional_door": "https://ie.eu-cm-kg.ai/mcp",
+    "agent_card": "https://ie.eu-cm-kg.ai/.well-known/agent-card.json",
+    "example": {
+     "ticker": "IE0004906560",
+     "isin": "IE0004906560",
+     "name": "KERRY GROUP",
+     "record_url": "https://ie.eu-cm-kg.ai/record/XMSM/IE0004906560"
+    }
+   },
+   {
+    "node": "at-cm-kg",
+    "country": "Austria",
+    "live": true,
+    "regional_door": "https://at.eu-cm-kg.ai/mcp",
+    "agent_card": "https://at.eu-cm-kg.ai/.well-known/agent-card.json",
+    "example": {
+     "ticker": "AT0000652011",
+     "isin": "AT0000652011",
+     "name": "ERSTE GROUP",
+     "record_url": "https://at.eu-cm-kg.ai/record/WBAH/AT0000652011"
+    }
+   },
+   {
+    "node": "pl-cm-kg",
+    "country": "Poland",
+    "live": true,
+    "regional_door": "https://pl.eu-cm-kg.ai/mcp",
+    "agent_card": "https://pl.eu-cm-kg.ai/.well-known/agent-card.json",
+    "example": {
+     "ticker": "PLPKO0000016",
+     "isin": "PLPKO0000016",
+     "name": "PKO BP",
+     "record_url": "https://pl.eu-cm-kg.ai/record/XWAR/PLPKO0000016"
+    }
+   },
+   {
+    "node": "pt-cm-kg",
+    "country": "Portugal",
+    "live": true,
+    "regional_door": "https://pt.eu-cm-kg.ai/mcp",
+    "agent_card": "https://pt.eu-cm-kg.ai/.well-known/agent-card.json",
+    "example": {
+     "ticker": "PTEDP0AM0009",
+     "isin": "PTEDP0AM0009",
+     "name": "EDP",
+     "record_url": "https://pt.eu-cm-kg.ai/record/XLIS/PTEDP0AM0009"
+    }
+   },
+   {
+    "node": "lu-cm-kg",
+    "country": "Luxembourg",
+    "live": true,
+    "regional_door": "https://mcp.lu-cm-kg.ai/mcp",
+    "agent_card": "https://agent.lu-cm-kg.ai/.well-known/agent-card.json",
+    "example": {
+     "ticker": "LU0569974404",
+     "isin": "LU0569974404",
+     "name": "APERAM",
+     "record_url": "https://mcp.lu-cm-kg.ai/record/XLUX/LU0569974404"
+    }
+   },
+   {
+    "node": "gr-cm-kg",
+    "country": "Greece",
+    "live": true,
+    "regional_door": "https://gr.eu-cm-kg.ai/mcp",
+    "agent_card": "https://gr.eu-cm-kg.ai/.well-known/agent-card.json",
+    "example": {
+     "ticker": "GRS003003035",
+     "isin": "GRS003003035",
+     "name": "NATIONAL BANK OF GREECE",
+     "record_url": "https://gr.eu-cm-kg.ai/record/XATH/GRS003003035"
+    }
+   },
+   {
+    "node": "cz-cm-kg",
+    "country": "Czech Republic",
+    "live": true,
+    "regional_door": "https://cz.eu-cm-kg.ai/mcp",
+    "agent_card": "https://cz.eu-cm-kg.ai/.well-known/agent-card.json",
+    "example": {
+     "ticker": "CZ0005112300",
+     "isin": "CZ0005112300",
+     "name": "CEZ",
+     "record_url": "https://cz.eu-cm-kg.ai/record/XPRA/CZ0005112300"
+    }
+   },
+   {
+    "node": "ky-cm-kg",
+    "country": "Cayman Islands",
+    "live": true,
+    "regional_door": "https://mcp.ky-cm-kg.ai/mcp",
+    "agent_card": "https://agent.ky-cm-kg.ai/.well-known/agent-card.json",
+    "example": {
+     "ticker": "KYG932561080",
+     "isin": "KYG932561080",
+     "name": "VBT Holdings Ltd.",
+     "record_url": "https://mcp.ky-cm-kg.ai/record/XCAY/KYG932561080"
+    }
+   },
+   {
+    "node": "bm-cm-kg",
+    "country": "Bermuda",
+    "live": true,
+    "regional_door": "https://mcp.bm-cm-kg.ai/mcp",
+    "agent_card": "https://agent.bm-cm-kg.ai/.well-known/agent-card.json",
+    "example": {
+     "ticker": "BMG0772R2087",
+     "isin": "BMG0772R2087",
+     "name": "The Bank of N.T. Butterfield & Son Limited",
+     "record_url": "https://mcp.bm-cm-kg.ai/record/XBDA/BMG0772R2087"
+    }
+   },
+   {
+    "node": "je-cm-kg",
+    "country": "Jersey",
+    "live": true,
+    "regional_door": "https://mcp.je-cm-kg.ai/mcp",
+    "agent_card": "https://agent.je-cm-kg.ai/.well-known/agent-card.json",
+    "example": {
+     "ticker": "JE00BTGQPZ41",
+     "isin": "JE00BTGQPZ41",
+     "name": "Broadgate REIT",
+     "record_url": "https://mcp.je-cm-kg.ai/record/XCIE/JE00BTGQPZ41"
+    }
+   },
+   {
+    "node": "tw-cm-kg",
+    "country": "Taiwan",
+    "live": true,
+    "regional_door": "https://mcp.tw-cm-kg.ai/mcp",
+    "agent_card": "https://agent.tw-cm-kg.ai/.well-known/agent-card.json",
+    "example": {
+     "ticker": "TW0002330008",
+     "isin": "TW0002330008",
+     "name": "台灣積體電路製造股份有限公司",
+     "record_url": "https://mcp.tw-cm-kg.ai/record/XTAI/TW0002330008"
+    }
+   },
+   {
+    "node": "ae-cm-kg",
+    "country": "United Arab Emirates",
+    "live": true,
+    "regional_door": "https://mcp.ae-cm-kg.ai/mcp",
+    "agent_card": "https://agent.ae-cm-kg.ai/.well-known/agent-card.json",
+    "example": {
+     "ticker": "AEE000301011",
+     "isin": "AEE000301011",
+     "name": "Emaar Properties PJSC",
+     "record_url": "https://mcp.ae-cm-kg.ai/record/XDFM/AEE000301011"
+    }
+   },
+   {
+    "node": "br-cm-kg",
+    "country": "Brazil",
+    "live": true,
+    "regional_door": "https://mcp.br-cm-kg.ai/mcp",
+    "agent_card": "https://agent.br-cm-kg.ai/.well-known/agent-card.json",
+    "example": {
+     "ticker": "BRPETRACNPR6",
+     "isin": "BRPETRACNPR6",
+     "name": "PETROLEO BRASILEIRO S.A. PETROBRAS",
+     "record_url": "https://mcp.br-cm-kg.ai/record/BVMF/BRPETRACNPR6"
+    }
+   },
+   {
+    "node": "mx-cm-kg",
+    "country": "Mexico",
+    "live": true,
+    "regional_door": "https://mcp.mx-cm-kg.ai/mcp",
+    "agent_card": "https://agent.mx-cm-kg.ai/.well-known/agent-card.json",
+    "example": {
+     "ticker": "MX01AM050019",
+     "isin": "MX01AM050019",
+     "name": "AMERICA MOVIL, S.A.B. DE C.V.",
+     "record_url": "https://mcp.mx-cm-kg.ai/record/XMEX/MX01AM050019"
+    }
+   },
+   {
+    "node": "in-cm-kg",
+    "country": "India",
+    "live": true,
+    "regional_door": "https://mcp.in-cm-kg.ai/mcp",
+    "agent_card": "https://agent.in-cm-kg.ai/.well-known/agent-card.json",
+    "example": {
+     "ticker": "INE002A01018",
+     "isin": "INE002A01018",
+     "name": "Reliance Industries Limited",
+     "record_url": "https://mcp.in-cm-kg.ai/record/XNSE/INE002A01018"
+    }
+   }
+  ]
+ }
+}

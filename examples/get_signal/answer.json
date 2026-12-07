@@ -1,0 +1,47 @@
+{
+ "signal": "ACM-200",
+ "state": "TRADING",
+ "meaning": "On the home market's register: proceed.",
+ "signal_page": "https://acm-200.ai/",
+ "standard": "https://acm-68000.org/",
+ "read_at": "2026-12-07T04:10:53.153Z",
+ "record_signature": {
+  "alg": "EdDSA",
+  "kid": "allooloo-cmr-2026-10",
+  "jwks": "https://allooloo.ai/.well-known/jwks.json",
+  "jws": "eyJhbGciOiJFZERTQSIsImtpZCI6ImFsbG9vbG9vLWNtci0yMDI2LTEwIn0..lT9vs9euK61W2GSvCbkkwqRD1r2wlTQjWquMhSSrxIe05HP1-rVuXLhTOGdA09sXiSXO0gUbpHJ20UlIE8U_Ag"
+ },
+ "identifier": "7203.T",
+ "issuer": "TOYOTA MOTOR CORPORATION",
+ "node": "jp-cm-kg",
+ "cmr": "jp-cm-kg/TSE-PRIME/7203",
+ "exchange": "Prime Market",
+ "isin": "JP3633400001",
+ "lei": "5493006W3QUS5LMH6R84",
+ "as_of": "2026-12-04",
+ "record": "https://mcp.jp-cm-kg.ai/record/TSE-PRIME/7203",
+ "events": "https://mcp.jp-cm-kg.ai/events/TSE-PRIME/7203",
+ "eco": "https://jp-eco.ai/",
+ "door": "https://mcp.jp-cm-kg.ai/mcp",
+ "elsewhere": [],
+ "halt": {
+  "value": false,
+  "source_url": "https://www.jpx.co.jp/markets/equities/suspended/index.html",
+  "read_by": "JPX 売買停止情報 (TSE equities trading halts, current table)",
+  "read_at": "2026-12-06T06:06:03+00:00",
+  "state": "sourced"
+ },
+ "receipt": {
+  "id": "rco:i6lms57msmsr4fyrk6wr",
+  "seq": 305054,
+  "verify_receipt": {
+   "door": "https://mcp.rco-records.ai/mcp",
+   "tool": "verify_receipt",
+   "arguments": {
+    "id": "rco:i6lms57msmsr4fyrk6wr"
+   }
+  },
+  "page": "https://rco-records.ai/receipts/rco:i6lms57msmsr4fyrk6wr",
+  "keyring": "https://rco-records.ai/.well-known/jwks.json"
+ }
+}
