@@ -11,7 +11,7 @@ By Allooloo Technologies Corp. Info-sets for capital markets AI agents.
 - MCP: https://mcp.getissuer.ai/mcp
 - Site: https://getissuer.ai/
 
-Read-only, public record only, no authentication, no account. Payment: PayGo on x402, per call ([price list](https://allooloo.ai/x402/pricing.json)).
+Read-only, public record only, no authentication, no account.
 
 ## Add it
 

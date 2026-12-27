@@ -1,6 +1,6 @@
 {
  "name": "Allooloo Issuer",
- "description": "Who the issuer is, whether it may be ordered, and who it is for. AI-ready data for capital markets AI agents. Sourced, dated and signed. PayGo on x402, per call.",
+ "description": "Who the issuer is, whether it may be ordered, and who it is for. AI-ready data for capital markets AI agents. Sourced, dated and signed.",
  "url": "https://mcp.getissuer.ai/mcp",
  "provider": {
   "organization": "Allooloo Technologies Corp.",
@@ -32,13 +32,6 @@
    "count": 34,
    "roster": "https://mcp.getissuer.ai/nodes.json",
    "call": "list_nodes"
-  },
-  "payment": {
-   "protocol": "x402",
-   "line": "PayGo on x402, per call.",
-   "mechanism": "x402 v2, scheme exact, on Base (eip155:8453). Ask for the offer with the header x402-pay: 1 (or ?x402=1 on GET); pay with the PAYMENT-SIGNATURE header on the same call.",
-   "price_list": "https://allooloo.ai/x402/pricing.json",
-   "page": "https://data-paygo.ai/"
   },
   "receipts": {
    "name": "rco-records.ai",
